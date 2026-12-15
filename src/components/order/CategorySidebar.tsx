@@ -1,3 +1,23 @@
+/* ============================================================================
+   NOM DU COMPOSANT : CategorySidebar
+   FICHIER : CategorySidebar.tsx
+
+   RÔLE :
+   Affiche la barre latérale de navigation permettant de filtrer ou choisir
+   une catégorie de plats / articles sur la page des commandes.
+
+   FONCTIONNALITÉS :
+   - Affichage de la liste des catégories (`id`, `name`, `color`) reçues via
+     les props depuis le composant parent (ex. : `DishSelector`).
+   - Mise en surbrillance visuelle de la catégorie active grâce à l'application
+     conditionnelle de la classe CSS `active-category` lorsque
+     `selectedCategoryId === cat.id`.
+   - Personnalisation dynamique de la bordure gauche de chaque élément de
+     liste via `borderLeftColor` à partir de `cat.color`.
+   - Notification du composant parent au clic sur une catégorie via le
+     callback `onSelectCategory(cat.id)`.
+============================================================================ */
+
 // Importation de la feuille de style CSS dédiée à la page des commandes pour styliser la barre latérale
 import "../../pages/OrderPage.css";
 

@@ -1,4 +1,3 @@
-// src/pages/KitchenPage.tsx
 import "./KitchenPage.css";
 import { OrderQueue } from "../components/kitchen/OrderQueue";
 

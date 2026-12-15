@@ -1,4 +1,3 @@
-// src/pages/StockPage.tsx (ou selon ton arborescence exacte)
 import { TableContainer } from "../components/table/TableContainer";
 
 export function TablePage() {

@@ -1,0 +1,82 @@
+/* ============================================================================
+   FEUILLE DE STYLE : ServerOfflinePage.css
+   Rôle : Définit la mise en page plein écran et l'apparence de la carte
+   affichée lorsque l'application ne peut pas se connecter au serveur.
+   - Aucun style en ligne requis dans les composants React.
+============================================================================ */
+
+/* Conteneur principal de la page : occupe tout l'écran et centre le contenu */
+.server-offline-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Carte centrale contenant l'alerte, l'explication et les boutons */
+.server-offline-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  border-radius: 12px;
+  background-color: #1f2937;
+  border: 1px solid #374151;
+}
+
+/* Badge rouge en haut de la carte pour signaler l'échec de connexion */
+.server-offline-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+/* Titre principal de la carte d'erreur */
+.server-offline-title {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+/* Paragraphe explicatif avec interlignage lisible */
+.server-offline-message {
+  margin: 0 0 24px;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+/* Conteneur horizontal flexible pour aligner les boutons d'action */
+.server-offline-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Style commun à tous les boutons de la carte */
+.server-offline-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Bouton d'action principal (nouvelle tentative / redirection) */
+.server-offline-btn.primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Bouton d'action secondaire (rechargement de page) */
+.server-offline-btn.secondary {
+  background-color: #374151;
+  color: #f9fafb;
+}

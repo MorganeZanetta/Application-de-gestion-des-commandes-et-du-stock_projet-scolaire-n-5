@@ -1,0 +1,114 @@
+.
+├── .gitignore
+├── cartographie.txt
+├── data
+│   └── db.json
+├── eslint.config.js
+├── fallback-dev-server.mjs
+├── index.html
+├── package-lock.json
+├── package.json
+├── public
+│   ├── dev-server-offline.css
+│   └── dev-server-offline.html
+├── README.md
+├── src
+│   ├── App.css
+│   ├── App.tsx
+│   ├── assets
+│   │   └── images
+│   │       ├── id_0_logo.jpg
+│   │       ├── id_1_salade_cesar_poulet.jpeg
+│   │       ├── id_10_tartare_de_thon_et_mangue.webp
+│   │       ├── id_11_moules_frites.png
+│   │       ├── id_12_gambas_roties_et_piment_doux.jpg
+│   │       ├── id_13_linguine_alle_vongole.jpg
+│   │       ├── id_14_linguine_encre_de_seiche_et_crevettes.webp
+│   │       ├── id_15_tagliatelle_foie_gras.jpg
+│   │       ├── id_16_penne_all_arrabbiata.jpg
+│   │       ├── id_17_risotto_aux_champignons_des_bois.webp
+│   │       ├── id_18_poke_bowl_avocat_tofu.jpeg
+│   │       ├── id_19_burger_vegetarien.jpeg
+│   │       ├── id_2_veloute_potiron_chataignes.jpeg
+│   │       ├── id_20_lasagnes_vegetariennes.jpeg
+│   │       ├── id_21_tiramisu.jpeg
+│   │       ├── id_22_fondant.jpeg
+│   │       ├── id_23_tarte_citron.jpeg
+│   │       ├── id_24_cafe_gourmand.jpg
+│   │       ├── id_25_liptonic.webp
+│   │       ├── id_26_ice_tea_peche.jpg
+│   │       ├── id_27_jus_d_orange.jpeg
+│   │       ├── id_28_nectar_abricot.jpeg
+│   │       ├── id_29_bierre_locale.jpeg
+│   │       ├── id_3_planche_charcuterie_fromages.jpeg
+│   │       ├── id_30_verre_vin_rouge.jpeg
+│   │       ├── id_31_verre_vin_blanc_chardonnay.jpg
+│   │       ├── id_32_eau_plate_st_george.webp
+│   │       ├── id_33_carpaccio_tomates_basilic.jpg
+│   │       ├── id_34_gaspacho.jpeg
+│   │       ├── id_35_wok_legumes.jpeg
+│   │       ├── id_36_tian.jpeg
+│   │       ├── id_4_bruschetta_tomates_et_mozzarella.jpeg
+│   │       ├── id_5_tartare_boeuf_et_frites.jpeg
+│   │       ├── id_6_cote_de_boeuf.jpg
+│   │       ├── id_7_magret_de_canard_miel_epices.jpg
+│   │       ├── id_8_tournedos_rossini.webp
+│   │       └── id_9_fish_and_chips.jpg.webp
+│   ├── components
+│   │   ├── archive
+│   │   │   └── ArchiveContainer.tsx
+│   │   ├── error
+│   │   │   ├── NotFound.tsx
+│   │   │   └── ServerOffline.tsx
+│   │   ├── kitchen
+│   │   │   ├── DishCheckItem.tsx
+│   │   │   ├── KitchenContainer.tsx
+│   │   │   ├── KitchenOrderCard.tsx
+│   │   │   └── OrderQueue.tsx
+│   │   ├── order
+│   │   │   ├── CartModal.tsx
+│   │   │   ├── CategorySidebar.tsx
+│   │   │   ├── DishCard.tsx
+│   │   │   ├── DishSelector.tsx
+│   │   │   └── Header.tsx
+│   │   ├── service
+│   │   │   └── ServiceContainer.tsx
+│   │   ├── stock
+│   │   │   ├── StockAlerts.tsx
+│   │   │   ├── StockContainer.tsx
+│   │   │   └── StockManager.tsx
+│   │   ├── table
+│   │   │   └── TableContainer.tsx
+│   │   └── user
+│   │       └── UserContainer.tsx
+│   ├── constants
+│   │   └── AssetImages.ts
+│   ├── context
+│   │   ├── Toast.css
+│   │   └── ToastContext.tsx
+│   ├── main.tsx
+│   └── pages
+│       ├── ArchivePage.css
+│       ├── ArchivePage.tsx
+│       ├── KitchenPage.css
+│       ├── KitchenPage.tsx
+│       ├── NotFoundPage.css
+│       ├── NotFoundPage.tsx
+│       ├── OrderPage.css
+│       ├── OrderPage.tsx
+│       ├── ServerOfflinePage.css
+│       ├── ServerOfflinePage.tsx
+│       ├── ServicePage.css
+│       ├── ServicePage.tsx
+│       ├── StockPage.css
+│       ├── StockPage.tsx
+│       ├── TablePage.css
+│       ├── TablePage.tsx
+│       ├── UserPage.css
+│       └── UserPage.tsx
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
+
+18 directories, 94 files

@@ -37,28 +37,15 @@ h1 {
 /* ==========================================
 2. MISE EN PAGE / LAYOUT & SIDEBAR
    ========================================== */
-.header-logo {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.logo-img {
-  height: 130px;
-  width: 130px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #ffcc00;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.dish-selector {
+.dish-selector-wrapper {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 16px;
-  max-width: 800px;
+  width: 100%;
+  max-width: 1300px;
   margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .order-layout {
@@ -123,13 +110,14 @@ h1 {
 }
 
 /* ==========================================
-3. CARTES DE PLATS (Uniformisées & Sans doublons)
+3. CARTES DE PLATS
    ========================================== */
 .dishes-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .dish-card {
@@ -224,7 +212,6 @@ h1 {
   margin-bottom: 8px;
 }
 
-/* Sélecteur de cuisson & Statuts */
 .cuisson-selector {
   display: flex;
   flex-direction: column;
@@ -264,19 +251,45 @@ h1 {
 }
 
 /* ==========================================
-4. HEADER & PANIER
+4. HEADER (BANDEAU MARRON & JAUNE AVEC LOGO) - RESTAURÉ À L'ORIGINE
    ========================================== */
 .menu-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px 30px;
-  background-color: #1c1411;
-  border-bottom: 2px solid rgba(251, 191, 36, 0.2);
+  background-color: #1e120d; /* Fond marron d'origine */
+  border: 2px solid rgba(251, 191, 36, 0.4); /* Bordure jaune d'origine */
+  border-radius: 16px;
   position: relative;
-  max-width: 1200px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  border-radius: 0 0 12px 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  height: 100px !important;
+  width: 100px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 3px solid #ffcc00 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+.menu-header h1 {
+  font-family: "Permanent Marker", cursive, sans-serif !important;
+  color: #facc15 !important;
+  font-size: 1.8rem !important;
+  margin: 0;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
 }
 
 .cart-container {
@@ -711,27 +724,91 @@ h1 {
   box-shadow: none;
 }
 
+.remove-btn.disabled,
+.remove-btn:disabled {
+  opacity: 0.4;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* ==========================================
-6. BANNIÈRES ET MESSAGES D'ÉTAT
+6. BANNIÈRE DU GROUPE (Active Team Banner)
    ========================================== */
 .active-team-banner {
-  padding: 12px 20px;
-  background-color: #1e120d;
-  color: #fef3c7;
-  font-family: "Patrick Hand", cursive, sans-serif;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-radius: 12px;
-  border: 1px solid #fbbf24;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-  margin-bottom: 20px;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 15px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+
+  background-color: #1e120d !important;
+  color: #fef3c7 !important;
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  font-size: 1.15rem !important;
+
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid #fbbf24 !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+  margin-bottom: 20px !important;
 }
 
-.active-team-name {
-  color: #39ff14;
+.active-team-banner span {
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
 }
 
+.active-team-name,
+.active-team-banner strong {
+  color: #39ff14 !important;
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  font-weight: bold !important;
+}
+
+.active-team-banner .reset-btn {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border: 1px solid #ef4444 !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  width: auto !important;
+  flex-shrink: 0 !important;
+  margin-left: 20px !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+.active-team-banner .reset-btn:hover:not(:disabled) {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6) !important;
+}
+
+.active-team-banner .reset-btn:disabled {
+  background-color: #9ca3af !important;
+  color: #ffffff !important;
+  border-color: #9ca3af !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.active-team-meta {
+  margin-left: 15px;
+}
+
+/* Statuts bannières */
 .order-status-banner-text {
   margin-left: 15px;
   padding: 4px 10px;
@@ -792,13 +869,13 @@ h1 {
   font-family: "Permanent Marker", cursive, sans-serif !important;
   font-size: 1.05rem !important;
   letter-spacing: 0.5px !important;
-  background-color: #fbbf24 !important; /* 🟡 Jaune par défaut */
+  background-color: #fbbf24 !important;
   color: #1b2620 !important;
   border: none !important;
   border-radius: 12px !important;
   padding: 10px 20px !important;
   cursor: pointer !important;
-  margin-top: auto !important; /* Aligne le bouton tout en bas de la carte uniformisée */
+  margin-top: auto !important;
   align-self: center !important;
   transition:
     background-color 0.3s ease,
@@ -809,7 +886,7 @@ h1 {
 
 .dish-card button:hover:not(:disabled),
 .add-to-cart-btn:hover:not(:disabled) {
-  background-color: #00ffcc !important; /* ⚡ Bleu électrique / Turquoise au survol */
+  background-color: #00ffcc !important;
   color: #1b2620 !important;
   transform: scale(1.05) !important;
   box-shadow: 0 0 25px rgba(0, 255, 204, 0.9) !important;
@@ -826,36 +903,7 @@ h1 {
 }
 
 /* ==========================================
-8. BOUTON RÉINITIALISER / ANNULER (Bannière)
-   ========================================== */
-.active-team-banner button {
-  background-color: rgba(
-    239,
-    68,
-    68,
-    0.15
-  ) !important; /* 🔴 Fond rouge sombre transparent */
-  color: #ef4444 !important; /* 🔴 Texte rouge vif */
-  border: 1px solid #ef4444 !important; /* 🔴 Bordure rouge */
-  border-radius: 8px !important;
-  padding: 6px 14px !important;
-  font-family: "Patrick Hand", cursive, sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: bold !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.2) !important;
-}
-
-.active-team-banner button:hover {
-  background-color: #ef4444 !important; /* 🔴 Devient entièrement rouge au survol */
-  color: #1c1411 !important; /* Texte sombre contrasté */
-  transform: scale(1.05) !important;
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6) !important; /* Effet néon rouge d'alerte */
-}
-
-/* ==========================================
-9. RESPONSIVE DESIGN (TABLETTES & DESKTOP)
+8. RESPONSIVE DESIGN
    ========================================== */
 @media (min-width: 768px) and (max-width: 1199px) {
   .dish-card {
@@ -876,5 +924,27 @@ h1 {
 @media (min-width: 1200px) {
   .dish-selector {
     max-width: 1300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-layout {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .category-sidebar {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .active-team-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .active-team-banner .reset-btn {
+    margin-left: 0 !important;
+    width: 100%;
   }
 }

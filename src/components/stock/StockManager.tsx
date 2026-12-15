@@ -689,20 +689,12 @@ export function StockManager() {
             {courses.map((course) => (
               <div key={course.id} className="stock-course-item-card">
                 <span className="stock-course-item-name">{course.name}</span>
-                <div
-                  style={{ display: "flex", gap: "6px", alignItems: "center" }}
-                >
+                <div className="stock-course-actions">
                   {/* Bouton pour ouvrir la modale de modification */}
                   <button
                     onClick={() => handleOpenEditCourseModal(course)}
                     className="stock-course-edit-btn"
                     title="Modifier ce plat et ses ingrédients"
-                    style={{
-                      background: "transparent",
-                      border: "none",
-                      cursor: "pointer",
-                      fontSize: "1.1rem",
-                    }}
                   >
                     ✏️
                   </button>
@@ -802,8 +794,7 @@ export function StockManager() {
                       return (
                         <div
                           key={course.id}
-                          className="checkbox-item-row"
-                          style={{ cursor: "pointer" }}
+                          className="checkbox-item-row checkbox-item-row--clickable"
                           onClick={() =>
                             handleCourseCheckboxChangeForIng(course.id)
                           }
@@ -936,8 +927,7 @@ export function StockManager() {
                     return (
                       <div
                         key={ing.id}
-                        className="checkbox-item-row"
-                        style={{ cursor: "pointer" }}
+                        className="checkbox-item-row checkbox-item-row--clickable"
                         onClick={() => handleCheckboxChange(ing.id)}
                       >
                         <input
@@ -1059,8 +1049,7 @@ export function StockManager() {
                     return (
                       <div
                         key={ing.id}
-                        className="checkbox-item-row"
-                        style={{ cursor: "pointer" }}
+                        className="checkbox-item-row checkbox-item-row--clickable"
                         onClick={() =>
                           handleEditIngredientCheckboxChange(ing.id)
                         }

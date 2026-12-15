@@ -17,14 +17,14 @@
   color: #fef3c7;
 }
 
-/* Titres principaux des sections cuisine (plus petits et moins flashy) */
+/* Titres principaux des sections cuisine */
 .kitchen-container h1,
 .order-queue-container h2 {
   font-family: "Permanent Marker", cursive, sans-serif;
   color: #fbbf24;
   text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
   margin: 0;
-  font-size: 1.8rem; /* Taille plus petite et élégante */
+  font-size: 1.8rem;
   text-align: center;
   width: 100%;
   border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
@@ -32,7 +32,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   2. MESSAGES D'ÉTAT (Chargement, Vide)
+2. MESSAGES D'ÉTAT (Chargement, Vide)
    ---------------------------------------------------------------------------- */
 .loading-message,
 .empty-message,
@@ -45,7 +45,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   3. GRILLES ET CARTES INDIVIDUELLES DE CUISINE (Tickets / KOT)
+3. GRILLES ET CARTES INDIVIDUELLES DE CUISINE (Tickets / KOT)
    ---------------------------------------------------------------------------- */
 
 /* Grilles responsives d'affichage des cartes de cuisine centrées et resserrées */
@@ -117,7 +117,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   4. LISTES ET LIGNES DE PLATS À L'INTÉRIEUR DES COMMANDES
+4. LISTES ET LIGNES DE PLATS À L'INTÉRIEUR DES COMMANDES
    ---------------------------------------------------------------------------- */
 .kitchen-items-list,
 .queue-dishes-list {
@@ -153,7 +153,7 @@
   gap: 2px;
 }
 
-/* Étiquette de cuisson pour les viandes */
+/* Étiquette de cuisson pour les viandes et plats spécifiques */
 .item-cuisson,
 .cuisson-tag {
   font-size: 0.85rem;
@@ -162,7 +162,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   5. CARTES INTERNES DE VALIDATION DES INGRÉDIENTS (DishCheckItem)
+5. CARTES INTERNES DE VALIDATION DES INGRÉDIENTS (DishCheckItem)
    ---------------------------------------------------------------------------- */
 .dish-check-card {
   background: #120b08;
@@ -198,7 +198,7 @@
   color: #fef3c7;
 }
 
-/* Style du texte de l'ingrédient une fois coché (barré et grisé) */
+/* Style du texte de l'ingrédient ou du plat une fois coché (barré et grisé) */
 .checked-text {
   text-decoration: line-through;
   color: #95a5a6;
@@ -206,7 +206,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   6. BOUTONS DE STATUT INTERACTIFS ET ACTIONS
+6. BOUTONS DE STATUT INTERACTIFS ET ACTIONS CUISINE
    ---------------------------------------------------------------------------- */
 .status-toggle-btn {
   width: 100%;
@@ -221,6 +221,7 @@
   white-space: nowrap;
 }
 
+/* Style pour lancer la cuisson (Ambré / Feu) */
 .status-toggle-btn.preparing {
   background-color: #1b2620;
   color: #fbbf24;
@@ -245,7 +246,7 @@
   box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
 }
 
-/* Bouton global d'envoi de commande */
+/* Bouton global d'envoi de commande / validation */
 .send-order-btn {
   width: 100%;
   padding: 8px;
@@ -258,6 +259,7 @@
   margin-top: 8px;
 }
 
+/* Bouton actif (quand tous les plats sont cochés) */
 .send-order-btn.active {
   background-color: #1b2620;
   color: #39ff14;
@@ -270,6 +272,7 @@
   box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
 }
 
+/* Bouton désactivé (quand il reste des plats non cochés en cuisine) */
 .send-order-btn.disabled {
   background-color: #2a1a15;
   color: #7f8c8d;
@@ -279,7 +282,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   7. BADGES DE STATUT DE COMMANDE (CUISINE / ARCHIVES)
+7. BADGES DE STATUT DE COMMANDE (CUISINE / ARCHIVES)
    ---------------------------------------------------------------------------- */
 .order-status-badge {
   padding: 5px 10px;
@@ -293,14 +296,22 @@
   width: fit-content;
 }
 
-/* 1. En préparation (Orange / Ambré) */
+/* 1. En cours (Bleu initial) */
 .order-status-badge.status-en_cours {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* 2. En préparation / Cuisson lancée (Orange / Ambré ardent) */
+.order-status-badge.status-en_preparation {
   background-color: rgba(243, 156, 18, 0.15);
   color: #f39c12;
   border-color: rgba(243, 156, 18, 0.4);
+  box-shadow: 0 0 8px rgba(243, 156, 18, 0.3);
 }
 
-/* 2. Envoyé vers le service / Prêt (Bleu néon) */
+/* 3. Envoyé vers le service / Prêt (Bleu néon) */
 .order-status-badge.status-prete {
   background-color: rgba(52, 152, 219, 0.15);
   color: #3498db;
@@ -308,7 +319,7 @@
   box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
 }
 
-/* 3. Servi à table (Vert menthe) */
+/* 4. Servi à table (Vert menthe) */
 .order-status-badge.status-servie {
   background-color: rgba(46, 204, 113, 0.15);
   color: #2ecc71;
@@ -316,7 +327,7 @@
   box-shadow: 0 0 8px rgba(46, 204, 113, 0.3);
 }
 
-/* 4. Paiement partiel (Jaune / Or) */
+/* 5. Paiement partiel (Jaune / Or) */
 .order-status-badge.status-paiement_partiel {
   background-color: rgba(251, 191, 36, 0.15);
   color: #fbbf24;
@@ -324,7 +335,7 @@
   box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
 }
 
-/* 5. Paiement intégral / Clôturé (Vert poison éclatant) */
+/* 6. Paiement intégral / Clôturé (Vert poison éclatant) */
 .order-status-badge.status-payée {
   background-color: rgba(57, 255, 20, 0.15);
   color: #39ff14;
@@ -333,7 +344,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   8. STYLINGS COMPLÉMENTAIRES POUR LES CARTES DE CUISINE
+8. STYLINGS COMPLÉMENTAIRES POUR LES CARTES DE CUISINE
    ---------------------------------------------------------------------------- */
 .order-status-badge-card {
   margin: 8px 0;

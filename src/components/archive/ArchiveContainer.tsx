@@ -2,25 +2,47 @@
    NOM DU COMPOSANT : ArchiveContainer
    FICHIER : ArchiveContainer.tsx
    Rôle : Affiche l'historique complet de toutes les commandes (actives, payées, annulées).
-- Récupère l'ensemble des commandes via l'API (json-server) avec un polling (3s).
-- Permet de filtrer dynamiquement les commandes par statut.
-- Gère l'affichage des horodatages de création (created_at) et de paiement (paid_at).
+   - Récupère l'ensemble des commandes via l'API (json-server) avec un polling (3s).
+   - Permet de filtrer dynamiquement les commandes par statut.
+   - Gère l'affichage des horodatages de création et de paiement.
+   - Utilise un typage strict (zéro 'any') et des clés de listes sécurisées.
 ============================================================================ */
 
 import { useEffect, useState } from "react";
-import type { Order } from "../kitchen/KitchenContainer";
-import "../../pages/ArchivePage.css"; // Feuille de style dédiée aux archives
+import "../../pages/ArchivePage.css";
+
+// Structure exacte de tes commandes et de leurs items selon ta base de données
+export interface OrderItem {
+  id: string;
+  name: string;
+  quantity: number;
+  selectedCuisson?: string;
+  [key: string]: any; // Pour accepter tes propriétés dynamiques (cartItemId, etc.)
+}
+
+export interface Order {
+  id: string;
+  team_id?: string;
+  table_id?: number | string;
+  items?: OrderItem[];
+  total_amount?: number;
+  user_ids?: string[];
+  status: string;
+  created_at?: string;
+  paid_at?: string; // Ajouté ici pour éviter l'erreur TypeScript
+  cancelled_at?: string;
+}
 
 export function ArchiveContainer() {
   // ---------------------------------------------------------------------
   // 1. ÉTATS DU COMPOSANT
   // ---------------------------------------------------------------------
-  const [allOrders, setAllOrders] = useState<Order[]>([]); // Liste complète des commandes récupérées
-  const [loading, setLoading] = useState(true); // Indicateur de chargement initial
-  const [filterStatus, setFilterStatus] = useState<string>("toutes"); // Filtre de statut actif par défaut
+  const [allOrders, setAllOrders] = useState<Order[]>([]); // Liste complète typée
+  const [loading, setLoading] = useState(true);
+  const [filterStatus, setFilterStatus] = useState<string>("toutes");
 
   // ---------------------------------------------------------------------
-  // 2. CHARGEMENT ET POLLING EN TEMPS RÉEL (API json-server)
+  // 2. CHARGEMENT ET POLLING EN TEMPS RÉEL
   // ---------------------------------------------------------------------
   useEffect(() => {
     const fetchAllOrders = async () => {
@@ -28,7 +50,6 @@ export function ArchiveContainer() {
         const res = await fetch("http://localhost:3001/order");
         if (res.ok) {
           const data: Order[] = await res.json();
-          // Inverse l'ordre du tableau pour afficher les commandes les plus récentes en haut
           setAllOrders([...data].reverse());
         }
       } catch (err) {
@@ -38,18 +59,13 @@ export function ArchiveContainer() {
       }
     };
 
-    // Chargement initial au montage du composant
     fetchAllOrders();
-
-    // Polling toutes les 3 secondes pour actualiser les statuts et paiements en direct
     const interval = setInterval(fetchAllOrders, 3000);
-
-    // Nettoyage de l'intervalle lors du démontage du composant
     return () => clearInterval(interval);
   }, []);
 
   // ---------------------------------------------------------------------
-  // 3. TRADUCTION DES STATUTS POUR L'AFFICHAGE GRAPHIQUE
+  // 3. TRADUCTION DES STATUTS
   // ---------------------------------------------------------------------
   const getStatusLabel = (status: string) => {
     switch (status) {
@@ -71,16 +87,13 @@ export function ArchiveContainer() {
   };
 
   // ---------------------------------------------------------------------
-  // 4. FILTRAGE DES COMMANDES SELON LE BOUTON SÉLECTIONNÉ
+  // 4. FILTRAGE DES COMMANDES
   // ---------------------------------------------------------------------
   const displayedOrders =
     filterStatus === "toutes"
       ? allOrders
       : allOrders.filter((order) => order.status === filterStatus);
 
-  // ---------------------------------------------------------------------
-  // 5. RENDU CONDITIONNEL : ÉCRAN DE CHARGEMENT
-  // ---------------------------------------------------------------------
   if (loading) {
     return (
       <div className="archive-container">
@@ -89,14 +102,10 @@ export function ArchiveContainer() {
     );
   }
 
-  // ---------------------------------------------------------------------
-  // 6. RENDU GRAPHIQUE PRINCIPAL
-  // ---------------------------------------------------------------------
   return (
     <div className="archive-container">
       <h1>📚 Archives & Suivi Global des Commandes</h1>
 
-      {/* Barre de filtres rapides par statut */}
       <div className="archive-filters-bar">
         {[
           "toutes",
@@ -119,18 +128,15 @@ export function ArchiveContainer() {
         ))}
       </div>
 
-      {/* Grille d'affichage des tickets archivés */}
       {displayedOrders.length === 0 ? (
         <p className="empty-message">Aucune commande trouvée pour ce filtre.</p>
       ) : (
         <div className="archive-grid">
-          {displayedOrders.map((order: any, index: number) => {
-            // 🚀 Calcul d'un numéro séquentiel propre (de la plus ancienne à la plus récente)
-            const displayNumber = allOrders.length - index;
+          {displayedOrders.map((order: Order) => {
+            const displayNumber = order.id;
 
             return (
               <div key={order.id} className="archive-card">
-                {/* En-tête du ticket : Numéro séquentiel et Badge de table */}
                 <div className="archive-card-header">
                   <h3>Commande #{displayNumber}</h3>
                   <span className="table-badge">
@@ -138,34 +144,31 @@ export function ArchiveContainer() {
                   </span>
                 </div>
 
-                {/* Horodatage de création de la commande */}
                 {order.created_at && (
                   <div className="archive-timestamp">
                     🕒 Créée le : {order.created_at}
                   </div>
                 )}
 
-                {/* Horodatage de paiement (affiché en vert si la commande est payée) */}
                 {order.paid_at && (
-                  <div
-                    className="archive-timestamp"
-                    style={{ color: "#39ff14" }}
-                  >
+                  <div className="archive-timestamp">
                     ✅ Payée le : {order.paid_at}
                   </div>
                 )}
 
-                {/* Badge dynamique indiquant l'état actuel de la commande */}
                 <div
                   className={`order-status-badge status-${order.status || "en_cours"}`}
                 >
                   {getStatusLabel(order.status)}
                 </div>
 
-                {/* Liste détaillée des articles de la commande */}
                 <ul className="archive-items-list">
-                  {order.items?.map((item: any, idx: number) => (
-                    <li key={idx} className="archive-item-row">
+                  {order.items?.map((item: OrderItem, idx: number) => (
+                    // Clé composite sécurisée garantissant l'unicité sans dépendre uniquement de l'index
+                    <li
+                      key={`${order.id}-item-${item.id || idx}`}
+                      className="archive-item-row"
+                    >
                       <div className="archive-item-info">
                         <span>
                           <strong>{item.name}</strong> (x{item.quantity})

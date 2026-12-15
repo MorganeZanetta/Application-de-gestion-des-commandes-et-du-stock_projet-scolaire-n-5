@@ -369,7 +369,7 @@
     },
     {
       "id": "37",
-      "name": "Test",
+      "name": "Test 2",
       "description": "",
       "price": 10,
       "category_id": 1,
@@ -693,23 +693,23 @@
     {
       "id": "1",
       "name": "Poulet",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
-      "dish_mapping": "Salade César Poulet"
+      "dish_mapping": "Aucun plat spécifique"
     },
     {
       "id": "2",
       "name": "Salade / Laitue",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "sachets",
       "alert_threshold": 2,
-      "dish_mapping": "Salade César Poulet"
+      "dish_mapping": "Aucun plat spécifique"
     },
     {
       "id": "3",
       "name": "Potiron",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Velouté de Potiron aux Châtaignes"
@@ -717,7 +717,7 @@
     {
       "id": "4",
       "name": "Châtaignes",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Velouté de Potiron aux Châtaignes"
@@ -728,7 +728,7 @@
       "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
-      "dish_mapping": "Planche de Charcuterie et Fromages"
+      "dish_mapping": "Aucun plat spécifique"
     },
     {
       "id": "6",
@@ -736,12 +736,12 @@
       "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
-      "dish_mapping": "Planche de Charcuterie et Fromages"
+      "dish_mapping": "Aucun plat spécifique"
     },
     {
       "id": "7",
       "name": "Pain bruschetta",
-      "quantity": 4,
+      "quantity": 9,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella"
@@ -749,7 +749,7 @@
     {
       "id": "8",
       "name": "Tomates",
-      "quantity": 5,
+      "quantity": 8,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella, Carpaccio de Tomates anciennes et Basilic frais, Gaspacho Andalou et Croûtons à l'Ail"
@@ -757,7 +757,7 @@
     {
       "id": "9",
       "name": "Mozzarella",
-      "quantity": 5,
+      "quantity": 9,
       "unit": "boules",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella"
@@ -765,7 +765,7 @@
     {
       "id": "10",
       "name": "Viande de bœuf tartare",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Tartare de Bœuf et Frites"
@@ -773,7 +773,7 @@
     {
       "id": "11",
       "name": "Frites",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
       "dish_mapping": "Tartare de Bœuf et Frites, Fish and Chips Maison, Moules-Frites à la Crème"
@@ -781,7 +781,7 @@
     {
       "id": "12",
       "name": "Côte de bœuf (2 pers.)",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Côte de Bœuf Grillée (pour 2 pers.)"
@@ -789,7 +789,7 @@
     {
       "id": "13",
       "name": "Magret de canard",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Magret de Canard au Miel et Épices"
@@ -797,7 +797,7 @@
     {
       "id": "14",
       "name": "Miel",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Magret de Canard au Miel et Épices"
@@ -805,7 +805,7 @@
     {
       "id": "15",
       "name": "Filet de bœuf",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Tournedos Rossini"
@@ -813,15 +813,15 @@
     {
       "id": "16",
       "name": "Foie gras",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "tranches",
       "alert_threshold": 2,
-      "dish_mapping": "Tournedos Rossini, Tagliatelles Fraîches poêlées au Foie Gras"
+      "dish_mapping": "Tournedos Rossini, Tagliatelle Fraîches poêlées au Foie Gras"
     },
     {
       "id": "17",
       "name": "Filet de poisson blanc",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "filets",
       "alert_threshold": 2,
       "dish_mapping": "Fish and Chips Maison"
@@ -829,7 +829,7 @@
     {
       "id": "18",
       "name": "Thon frais",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Tartare de Thon Avocat et Mangue"
@@ -837,7 +837,7 @@
     {
       "id": "19",
       "name": "Avocat",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Tartare de Thon Avocat et Mangue, Poke Bowl Avocat et Tofu"
@@ -845,7 +845,7 @@
     {
       "id": "20",
       "name": "Mangue",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Tartare de Thon Avocat et Mangue"
@@ -853,7 +853,7 @@
     {
       "id": "21",
       "name": "Moules",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Moules-Frites à la Crème"
@@ -861,7 +861,7 @@
     {
       "id": "22",
       "name": "Crème fraîche",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "litres",
       "alert_threshold": 2,
       "dish_mapping": "Moules-Frites à la Crème"
@@ -869,10 +869,10 @@
     {
       "id": "23",
       "name": "Gambas",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
-      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux, Linguine à l'Encre de Seiche et Crevettes"
+      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux"
     },
     {
       "id": "24",
@@ -880,12 +880,12 @@
       "quantity": 5,
       "unit": "filets",
       "alert_threshold": 2,
-      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux, Gaspacho Andalou et Croûtons à l'Ail"
+      "dish_mapping": "Gaspacho Andalou et Croûtons à l'Ail, Gambas Rôties à l'Ail et au Piment doux"
     },
     {
       "id": "25",
       "name": "Piment doux",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "sachets",
       "alert_threshold": 2,
       "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux"
@@ -893,7 +893,7 @@
     {
       "id": "26",
       "name": "Linguine",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "paquets",
       "alert_threshold": 2,
       "dish_mapping": "Linguine alle Vongole, Linguine à l'Encre de Seiche et Crevettes"
@@ -901,7 +901,7 @@
     {
       "id": "27",
       "name": "Palourdes",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Linguine alle Vongole"
@@ -909,15 +909,15 @@
     {
       "id": "28",
       "name": "Tagliatelles fraîches",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "paquets",
       "alert_threshold": 2,
-      "dish_mapping": "Tagliatelles Fraîches poêlées au Foie Gras"
+      "dish_mapping": "Tagliatelle Fraîches poêlées au Foie Gras"
     },
     {
       "id": "29",
       "name": "Penne",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "paquets",
       "alert_threshold": 2,
       "dish_mapping": "Penne all'Arrabbiata"
@@ -925,7 +925,7 @@
     {
       "id": "30",
       "name": "Riz",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Risotto aux Champignons des Bois"
@@ -933,7 +933,7 @@
     {
       "id": "31",
       "name": "Champignons des bois",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Risotto aux Champignons des Bois"
@@ -941,23 +941,23 @@
     {
       "id": "32",
       "name": "Tofu",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "blocs",
       "alert_threshold": 2,
-      "dish_mapping": "Poke Bowl Avocat et Tofu"
+      "dish_mapping": "Poke Bowl Avocat et Tofu, Burger Végétarien Steak de Lentilles"
     },
     {
       "id": "33",
       "name": "Légumes du soleil",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
-      "dish_mapping": "Lasagnes Végétariennes aux Légumes du Soleil, Tian de Légumes du Soleil gratiné"
+      "dish_mapping": "Tian de Légumes du Soleil gratiné, Lasagnes Végétariennes aux Légumes du Soleil"
     },
     {
       "id": "34",
       "name": "Plaques de lasagnes",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "paquets",
       "alert_threshold": 2,
       "dish_mapping": "Lasagnes Végétariennes aux Légumes du Soleil"
@@ -965,7 +965,7 @@
     {
       "id": "35",
       "name": "Mascarpone et biscuits (Tiramisu)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
       "dish_mapping": "Tiramisu Traditionnel"
@@ -973,7 +973,7 @@
     {
       "id": "36",
       "name": "Chocolat",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "tablettes",
       "alert_threshold": 2,
       "dish_mapping": "Fondant au Chocolat"
@@ -981,7 +981,7 @@
     {
       "id": "37",
       "name": "Citrons",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Tarte Citron Meringuée"
@@ -989,7 +989,7 @@
     {
       "id": "38",
       "name": "Pâte sablée",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "rouleaux",
       "alert_threshold": 2,
       "dish_mapping": "Tarte Citron Meringuée"
@@ -997,7 +997,7 @@
     {
       "id": "39",
       "name": "Café et mignardises",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "portions",
       "alert_threshold": 2,
       "dish_mapping": "Café Gourmand"
@@ -1005,7 +1005,7 @@
     {
       "id": "40",
       "name": "Liptonic (33cl)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "canettes",
       "alert_threshold": 2,
       "dish_mapping": "Liptonic (33cl)"
@@ -1013,7 +1013,7 @@
     {
       "id": "41",
       "name": "Ice Tea Pêche (33cl)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "canettes",
       "alert_threshold": 2,
       "dish_mapping": "Ice Tea Pêche (33cl)"
@@ -1021,7 +1021,7 @@
     {
       "id": "42",
       "name": "Oranges (pour jus pressé)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Jus d'Orange Pressé"
@@ -1029,7 +1029,7 @@
     {
       "id": "43",
       "name": "Nectar d'abricot",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Nectar d'Abricot"
@@ -1037,7 +1037,7 @@
     {
       "id": "44",
       "name": "Bière locale (33cl)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Bière Locale (33cl)"
@@ -1045,7 +1045,7 @@
     {
       "id": "45",
       "name": "Vin rouge - Bordeaux",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Verre de Vin Rouge (Bordeaux)"
@@ -1053,7 +1053,7 @@
     {
       "id": "46",
       "name": "Vin blanc - Chardonnay",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Verre de Vin Blanc (Chardonnay)"
@@ -1061,7 +1061,7 @@
     {
       "id": "47",
       "name": "Eau minérale plate Saint Georges (75cl)",
-      "quantity": 4,
+      "quantity": 6,
       "unit": "bouteilles",
       "alert_threshold": 2,
       "dish_mapping": "Eau Minérale Plate Saint Georges (75cl)"
@@ -1069,7 +1069,7 @@
     {
       "id": "48",
       "name": "Basilic frais",
-      "quantity": 3,
+      "quantity": 5,
       "unit": "bouquets",
       "alert_threshold": 2,
       "dish_mapping": "Carpaccio de Tomates anciennes et Basilic frais"
@@ -1085,7 +1085,7 @@
     {
       "id": "50",
       "name": "Encre de Seiche",
-      "quantity": 3,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Linguine à l'Encre de Seiche et Crevettes"
@@ -1093,18 +1093,18 @@
     {
       "id": "51",
       "name": "Crevettes",
-      "quantity": 5,
+      "quantity": 6,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Linguine à l'Encre de Seiche et Crevettes"
     },
     {
       "id": "52",
-      "name": "Test",
-      "quantity": 6,
-      "unit": "kg",
+      "name": "Test 1",
+      "quantity": 9,
+      "unit": "unités",
       "alert_threshold": 5,
-      "dish_mapping": "Test"
+      "dish_mapping": "Test 2"
     }
   ],
   "table": [
@@ -1139,11 +1139,26 @@
   ],
   "order": [
     {
-      "id": "Sg1egSExNjw",
+      "id": "001",
+      "team_id": "1796667842759",
       "table_id": 2,
       "items": [
         {
-          "cartItemId": "33-aucune-1796510257853-lqkdv",
+          "cartItemId": "4-aucune-1796667909382",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "33-aucune-1796667909837",
           "id": "33",
           "name": "Carpaccio de Tomates anciennes et Basilic frais",
           "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
@@ -1151,27 +1166,83 @@
           "price": 8,
           "category_id": 1,
           "availability": true,
-          "stock": 8,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "2",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 16.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "07/12/2026 19:25:18"
+    },
+    {
+      "id": "002",
+      "team_id": "1796744647203",
+      "table_id": 4,
+      "items": [
+        {
+          "cartItemId": "36-aucune-1796744688794",
+          "id": "36",
+          "name": "Tian de Légumes du Soleil gratiné",
+          "image": "/src/assets/images/id_36_tian.jpeg",
+          "description": "Courgettes, tomates et aubergines rôties au four, nappées d'huile d'olive et de mozzarella gratinée.",
+          "price": 14,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "6-bleue-1796744695861",
+          "id": "6",
+          "name": "Côte de Bœuf Grillée (pour 2 pers.)",
+          "image": "/src/assets/images/id_6_cote_de_boeuf.jpg",
+          "description": "Belle pièce de bœuf tendre et juteuse grillée au feu de bois, parfaite pour les amateurs de viande.",
+          "price": 42,
+          "category_id": 2,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "bleue",
+          "assignedUserId": "4",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 56,
+      "user_ids": [
+        "3",
+        "4"
+      ],
+      "status": "payée",
+      "created_at": "08/12/2026 16:45:06"
+    },
+    {
+      "id": "003",
+      "team_id": "1796744607516",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "33-aucune-1796744667195",
+          "id": "33",
+          "name": "Carpaccio de Tomates anciennes et Basilic frais",
+          "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
+          "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
+          "price": 8,
+          "category_id": 1,
+          "availability": true,
           "quantity": 1,
           "selectedCuisson": "aucune",
           "assignedUserId": "1",
           "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 8,
-      "user_ids": [
-        "1"
-      ],
-      "status": "payée",
-      "created_at": "05/12/2026 23:37:54",
-      "paid_at": "05/12/2026 23:38:25"
-    },
-    {
-      "id": "H1BSXjw0_Xo",
-      "table_id": 4,
-      "items": [
+        },
         {
-          "cartItemId": "35-aucune-1796513836380-14kxw",
+          "cartItemId": "35-aucune-1796744669145",
           "id": "35",
           "name": "Wok de Légumes croquants au Soja",
           "image": "/src/assets/images/id_35_wok_legumes.jpeg",
@@ -1181,51 +1252,25 @@
           "availability": true,
           "quantity": 1,
           "selectedCuisson": "aucune",
-          "assignedUserId": "4",
-          "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 13.5,
-      "user_ids": [
-        "4"
-      ],
-      "status": "payée",
-      "created_at": "06/12/2026 00:37:24",
-      "paid_at": "06/12/2026 00:43:27"
-    },
-    {
-      "id": "vpu7ZmmwMk0",
-      "table_id": 2,
-      "items": [
-        {
-          "cartItemId": "2-aucune-1796513852933-h7t47",
-          "id": "2",
-          "name": "Velouté de Potiron aux Châtaignes",
-          "image": "/src/assets/images/id_2_veloute_potiron_chataignes.jpeg",
-          "description": "Un velouté onctueux de potiron doux, rehaussé de éclats de châtaignes torréfiées.",
-          "price": 8,
-          "category_id": 5,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
           "assignedUserId": "2",
           "itemStatus": "en_preparation"
         }
       ],
-      "total_amount": 8,
+      "total_amount": 21.5,
       "user_ids": [
+        "1",
         "2"
       ],
       "status": "payée",
-      "created_at": "06/12/2026 00:37:40",
-      "paid_at": "06/12/2026 00:43:21"
+      "created_at": "08/12/2026 16:45:48"
     },
     {
-      "id": "CtRF_U9WzIM",
-      "table_id": 2,
+      "id": "004",
+      "team_id": "1796844619855",
+      "table_id": 3,
       "items": [
         {
-          "cartItemId": "33-aucune-1796519554671-luwa1",
+          "cartItemId": "33-aucune-1797096609368",
           "id": "33",
           "name": "Carpaccio de Tomates anciennes et Basilic frais",
           "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
@@ -1233,20 +1278,714 @@
           "price": 8,
           "category_id": 1,
           "availability": true,
-          "stock": 8,
           "quantity": 1,
           "selectedCuisson": "aucune",
-          "assignedUserId": "4",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "33-aucune-1797096611558",
+          "id": "33",
+          "name": "Carpaccio de Tomates anciennes et Basilic frais",
+          "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
+          "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
+          "price": 8,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "2",
           "itemStatus": "en_preparation"
         }
       ],
-      "total_amount": 8,
+      "total_amount": 16,
       "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "annulee",
+      "created_at": "12/12/2026 18:30:28",
+      "cancelled_at": "12/12/2026 18:30:41"
+    },
+    {
+      "id": "005",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797241321809",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "35-aucune-1797241323925",
+          "id": "35",
+          "name": "Wok de Légumes croquants au Soja",
+          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
+          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
+          "price": 13.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "2",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 22,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 10:42:32"
+    },
+    {
+      "id": "006",
+      "team_id": "1797241537268",
+      "table_id": 4,
+      "items": [
+        {
+          "cartItemId": "7-bleue-1797241557664",
+          "id": "7",
+          "name": "Magret de Canard au Miel et Épices",
+          "image": "/src/assets/images/id_7_magret_de_canard_miel_epices.jpg",
+          "description": "Magret de canard rosé, laqué au miel et subtilement relevé d'épices douces.",
+          "price": 18.5,
+          "category_id": 2,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "bleue",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "8-aucune-1797241559185",
+          "id": "8",
+          "name": "Tournedos Rossini",
+          "image": "/src/assets/images/id_8_tournedos_rossini.webp",
+          "description": "Tendre pavé de bœuf surmonté d'une tranche de foie gras poêlé et de sa sauce aux truffes.",
+          "price": 24.5,
+          "category_id": 2,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 43,
+      "user_ids": [
+        "3",
+        "4"
+      ],
+      "status": "annulee",
+      "created_at": "14/12/2026 10:46:35",
+      "cancelled_at": "14/12/2026 10:48:18"
+    },
+    {
+      "id": "007",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797263867252",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 8.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 16:57:50"
+    },
+    {
+      "id": "008",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797264067660",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 8.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 17:01:10"
+    },
+    {
+      "id": "009",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797271165158",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "4-aucune-1797271165714",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 17,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 18:59:43",
+      "stock_decremented": true
+    },
+    {
+      "id": "010",
+      "team_id": "1797241537268",
+      "table_id": 3,
+      "items": [
+        {
+          "cartItemId": "34-aucune-1797272340515",
+          "id": "34",
+          "name": "Gaspacho Andalou et Croûtons à l'Ail",
+          "image": "/src/assets/images/id_34_gaspacho.jpeg",
+          "description": "Soupe froide rafraîchissante à base de tomates, poivrons et concombre, servie avec ses croûtons aillés.",
+          "price": 7.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "35-aucune-1797272341662",
+          "id": "35",
+          "name": "Wok de Légumes croquants au Soja",
+          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
+          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
+          "price": 13.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 21,
+      "user_ids": [
+        "3",
         "4"
       ],
       "status": "payée",
-      "created_at": "06/12/2026 02:12:41",
-      "paid_at": "06/12/2026 02:13:11"
+      "created_at": "14/12/2026 19:19:05"
+    },
+    {
+      "id": "011",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797272331371",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "33-aucune-1797272331816",
+          "id": "33",
+          "name": "Carpaccio de Tomates anciennes et Basilic frais",
+          "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
+          "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
+          "price": 8,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 16.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 19:19:14"
+    },
+    {
+      "id": "012",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797273044775",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "4-aucune-1797273045018",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 17,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 19:30:48"
+    },
+    {
+      "id": "013",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797273840152",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "4-aucune-1797273840844",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 17,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 19:44:10",
+      "stock_decremented": true
+    },
+    {
+      "id": "014",
+      "team_id": "1797241299280",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797273937160",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "4-aucune-1797273939648",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 17,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "14/12/2026 19:46:02",
+      "stock_decremented": true
+    },
+    {
+      "id": "015",
+      "team_id": "1797275096251",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "35-aucune-1797293603039",
+          "id": "35",
+          "name": "Wok de Légumes croquants au Soja",
+          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
+          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
+          "price": 13.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 13.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "15/12/2026 01:13:37",
+      "stock_decremented": true
+    },
+    {
+      "id": "016",
+      "team_id": "1797275096251",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "37-aucune-1797294061681",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062115",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062273",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062415",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062561",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062686",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062837",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294062971",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294063113",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294063262",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797294063398",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 110,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "15/12/2026 01:21:11",
+      "stock_decremented": true
+    },
+    {
+      "id": "017",
+      "team_id": "1797323744319",
+      "table_id": 3,
+      "items": [
+        {
+          "cartItemId": "35-aucune-1797323766340",
+          "id": "35",
+          "name": "Wok de Légumes croquants au Soja",
+          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
+          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
+          "price": 13.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "37-aucune-1797323769971",
+          "id": "37",
+          "name": "Test 2",
+          "image": "/src/assets/images/id_0_logo.jpg",
+          "description": "",
+          "price": 10,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "3",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 23.5,
+      "user_ids": [
+        "3",
+        "4"
+      ],
+      "status": "payée",
+      "created_at": "15/12/2026 09:36:27",
+      "stock_decremented": true
+    },
+    {
+      "id": "018",
+      "team_id": "1797323708393",
+      "table_id": 2,
+      "items": [
+        {
+          "cartItemId": "4-aucune-1797323728307",
+          "id": "4",
+          "name": "Bruschetta Tomates et Mozzarella",
+          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+          "price": 8.5,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        },
+        {
+          "cartItemId": "33-aucune-1797323728953",
+          "id": "33",
+          "name": "Carpaccio de Tomates anciennes et Basilic frais",
+          "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
+          "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
+          "price": 8,
+          "category_id": 1,
+          "availability": true,
+          "quantity": 1,
+          "selectedCuisson": "aucune",
+          "assignedUserId": "1",
+          "itemStatus": "en_preparation"
+        }
+      ],
+      "total_amount": 16.5,
+      "user_ids": [
+        "1",
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "15/12/2026 09:36:45",
+      "stock_decremented": true
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

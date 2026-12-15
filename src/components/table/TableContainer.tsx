@@ -1,23 +1,22 @@
 /* ============================================================================
    NOM DU COMPOSANT : TableContainer
    FICHIER : TableContainer.tsx
-   
-   DESCRIPTION & RÔLE :
-   - Gère l'affichage sous forme de grille de toutes les tables du restaurant.
-   - Permet de sélectionner une table, de vérifier les utilisateurs/l'équipe 
-     actuellement connectés et de démarrer une session (attribution de la table).
-   - Intègre une règle de sécurité stricte : vérification du panier et des commandes 
-     actives avant de pouvoir libérer une table occupée.
-   - Synchronise en temps réel l'état local de la table sélectionnée avec les 
-     mises à jour de la liste globale.
+   Rôle : Gère l'affichage, l'attribution et la libération des tables de la salle.
+   MODIFICATIONS CLÉS :
+   - Isolation stricte par équipe (`activeTeamId`).
+   - Sécurité anti-vol : empêche une équipe de s'approprier une table verrouillée par une autre.
+   - Sécurité de libération : interdit à une équipe de libérer la table d'une autre équipe.
+   - Verrouillage "Démarrer la session" : empêche l'équipe active de démarrer une
+     session sur une autre table si elle a déjà une table active assignée.
 ============================================================================ */
 
 import { useState, useEffect } from "react";
-import "../../pages/TablePage.css"; // Feuille de style dédiée au design de la page des tables
+import "../../pages/TablePage.css";
 import type { User } from "../user/UserContainer";
-import { useToast } from "../../context/ToastContext"; // Hook personnalisé pour les notifications Toast
+import type { Order } from "../kitchen/KitchenContainer";
+import { useToast } from "../../context/ToastContext";
 
-// --- INTERFACES TYPESCRIPT ---
+// Interface représentant une table de la salle
 interface Table {
   id: string;
   number: number;
@@ -27,56 +26,70 @@ interface Table {
 }
 
 export function TableContainer() {
-  // Récupération du contexte des notifications Toast pour remplacer les alert()
   const { showToast } = useToast();
 
-  // ---------------------------------------------------------------------
-  // 1. ÉTATS LOCAUX DU COMPOSANT (Hooks useState)
-  // ---------------------------------------------------------------------
-  const [tables, setTables] = useState<Table[]>([]); // Liste de toutes les tables du restaurant récupérées via l'API
-  const [activeUsers, setActiveUsers] = useState<User[]>([]); // Membres de l'équipe actuellement active en salle
-  const [selectedTable, setSelectedTable] = useState<Table | null>(null); // Table actuellement cliquée/sélectionnée par l'utilisateur
-  const [loading, setLoading] = useState<boolean>(true); // Indicateur de chargement asynchrone des tables
+  // États locaux du composant
+  const [tables, setTables] = useState<Table[]>([]);
+  const [activeUsers, setActiveUsers] = useState<User[]>([]);
+  const [selectedTable, setSelectedTable] = useState<Table | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
-  // ---------------------------------------------------------------------
-  // 2. CHARGEMENT INITIAL (Utilisateurs actifs & Tables depuis l'API)
-  // ---------------------------------------------------------------------
+  // Récupération de l'identifiant unique de l'équipe active actuelle
+  const activeTeamId = localStorage.getItem("activeTeamId") || "default_team";
+
+  // Helper typé qui extrait l'identifiant de table déjà attribué à l'équipe active
+  // (retourne null si aucune table n'est enregistrée pour cette équipe)
+  const getCurrentTeamTableId = (): string | null => {
+    const savedTeamTable = localStorage.getItem(
+      `restaurantActiveTable_team_${activeTeamId}`,
+    );
+    if (!savedTeamTable) return null;
+
+    try {
+      const parsed: unknown = JSON.parse(savedTeamTable);
+      if (
+        typeof parsed === "object" &&
+        parsed !== null &&
+        "id" in parsed &&
+        parsed.id !== undefined
+      ) {
+        return String((parsed as { id: string | number }).id);
+      }
+      return String(savedTeamTable);
+    } catch {
+      return String(savedTeamTable);
+    }
+  };
+
+  // Identifiant de la table déjà sélectionnée / active pour l'équipe courante
+  const currentTeamTableId = getCurrentTeamTableId();
+
+  // Chargement initial des utilisateurs connectés et de la liste des tables depuis l'API
   useEffect(() => {
-    // Récupération immédiate de l'équipe active stockée dans le localStorage
     const savedUsers = localStorage.getItem("activeUsers");
     if (savedUsers) {
       try {
         setActiveUsers(JSON.parse(savedUsers));
       } catch (e) {
-        console.error(
-          "Erreur de parsing des utilisateurs actifs depuis le localStorage :",
-          e,
-        );
+        console.error("Erreur de parsing des utilisateurs actifs :", e);
       }
     }
 
-    // Récupération de la liste des tables depuis le json-server (port 3001)
+    // Récupération des tables depuis le json-server
     fetch("http://localhost:3001/table")
       .then((res) => res.json() as Promise<Table[]>)
       .then((tableData) => {
         setTables(tableData);
-        setLoading(false); // Fin du chargement initial
+        setLoading(false);
       })
       .catch((err) => {
         console.error("Erreur lors du chargement des tables :", err);
-        showToast(
-          "Erreur de connexion avec le serveur des tables (port 3001).",
-          "error",
-        );
+        showToast("Erreur de connexion avec le serveur des tables.", "error");
         setLoading(false);
       });
   }, [showToast]);
 
-  // ---------------------------------------------------------------------
-  // 3. SYNCHRONISATION EN TEMPS RÉEL DE LA TABLE SÉLECTIONNÉE
-  // ---------------------------------------------------------------------
-  // Permet de s'assurer que si le tableau global des tables est mis à jour
-  // (ex: changement de statut), la table sélectionnée reflète instantanément ces changements.
+  // Synchronise la table sélectionnée si l'état global des tables est mis à jour
   useEffect(() => {
     if (selectedTable) {
       const currentVersion = tables.find((t) => t.id === selectedTable.id);
@@ -86,34 +99,72 @@ export function TableContainer() {
     }
   }, [tables, selectedTable?.id]);
 
-  // ---------------------------------------------------------------------
-  // 4. GESTION DE LA SÉLECTION D'UNE TABLE (Clic sur une carte)
-  // ---------------------------------------------------------------------
+  // Gestion de la sélection d'une table au clic
   const handleTableClick = (table: Table) => {
     setSelectedTable(table);
   };
 
   // ---------------------------------------------------------------------
-  // 5. ACTION MÉTIER : DÉMARRER UNE SESSION (Attribution de table)
+  // 1. ATTRIBUTION DE LA TABLE À L'ÉQUIPE ACTIVE (Sécurité anti-conflit)
   // ---------------------------------------------------------------------
-  /**
-   * Assigne l'équipe actuellement active à la table sélectionnée si elle est libre.
-   */
   const handleActionClick = async () => {
     if (!selectedTable) return;
 
+    // Garde-fou : interdit de démarrer la session sur une autre table
+    // si l'équipe active a déjà une table sélectionnée
+    if (
+      currentTeamTableId !== null &&
+      currentTeamTableId !== String(selectedTable.id)
+    ) {
+      showToast(
+        "❌ Vous avez déjà une table sélectionnée pour votre groupe de clients. Libérez-la d'abord avant d'en sélectionner une autre.",
+        "warning",
+      );
+      return;
+    }
+
     if (selectedTable.status === "libre") {
-      // Sécurité : Interdire l'attribution si aucune équipe n'est connectée
       if (activeUsers.length === 0) {
         showToast(
-          "Aucun utilisateur connecté ! Veuillez d'abord en choisir sur la page utilisateur.",
+          "Aucun groupe de clients connecté ! Veuillez d'abord constituer votre groupe sur la page utilisateur.",
           "warning",
         );
         return;
       }
 
+      // 🛡️ VÉRIFICATION STRICTE DE CONFLIT MULTI-ÉQUIPES :
+      // Vérifie si la table n'est pas déjà verrouillée par une *autre* équipe active dans le localStorage
+      const allKeys = Object.keys(localStorage);
+      for (const key of allKeys) {
+        if (
+          key.startsWith("restaurantActiveTable_team_") &&
+          !key.includes(`_team_${activeTeamId}`)
+        ) {
+          const savedTable = localStorage.getItem(key);
+          if (savedTable) {
+            try {
+              const parsed = JSON.parse(savedTable);
+              const assignedTableId =
+                parsed.id !== undefined
+                  ? String(parsed.id)
+                  : String(savedTable);
+
+              if (assignedTableId === String(selectedTable.id)) {
+                showToast(
+                  `❌ Impossible d'attribuer la Table ${selectedTable.number} : Elle est déjà verrouillée par un autre groupe actif !`,
+                  "error",
+                );
+                return;
+              }
+            } catch {
+              // Ignore les erreurs de parsing en cas de données corrompues
+            }
+          }
+        }
+      }
+
       try {
-        // Envoi de la mise à jour (PATCH) au serveur json-server
+        // Mise à jour du statut de la table sur le serveur (json-server)
         const tableResponse = await fetch(
           `http://localhost:3001/table/${selectedTable.id}`,
           {
@@ -126,28 +177,34 @@ export function TableContainer() {
           },
         );
         if (!tableResponse.ok)
-          throw new Error(
-            "Erreur de mise à jour du statut de la table sur le serveur",
-          );
+          throw new Error("Erreur de mise à jour de la table");
 
-        // Création de l'objet table mis à jour localement
         const updatedTable: Table = {
           ...selectedTable,
           status: "occupee",
           assignedUsers: activeUsers,
         };
 
-        // Sauvegarde de la table active courante en local
+        // Sauvegarde cloisonnée de la table sous la clé spécifique de l'équipe active
+        localStorage.setItem(
+          `restaurantActiveTable_team_${activeTeamId}`,
+          JSON.stringify({ id: updatedTable.id, number: updatedTable.number }),
+        );
+
+        // Sauvegarde globale pour rétrocompatibilité
         localStorage.setItem("activeTable", JSON.stringify(updatedTable));
 
-        // Mise à jour de l'état global des tables dans le composant
+        // Déclenchement d'événements pour synchroniser l'affichage instantanément
+        window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("local-storage-update"));
+
         setTables(
           tables.map((t) => (t.id === selectedTable.id ? updatedTable : t)),
         );
         setSelectedTable(updatedTable);
 
         showToast(
-          `Table ${selectedTable.number} attribuée avec succès à l'équipe ! 🚀`,
+          `Table ${selectedTable.number} attribuée avec succès à votre groupe ! 🚀`,
           "success",
         );
       } catch (err) {
@@ -158,19 +215,44 @@ export function TableContainer() {
   };
 
   // ---------------------------------------------------------------------
-  // 6. ACTION MÉTIER : LIBÉRER LA TABLE (Sécurité et Nettoyage)
+  // 2. LIBÉRATION DE LA TABLE (Sécurité d'appartenance et vérification des commandes)
   // ---------------------------------------------------------------------
-  /**
-   * Libère une table occupée après vérification :
-   * - Vérifie si le panier associé contient des articles.
-   * - Interroge l'API des commandes pour bloquer si une commande active et non soldée existe.
-   * - Nettoie le localStorage et remet le statut de la table à "libre".
-   */
   const handleFreeTable = async () => {
     if (!selectedTable) return;
 
-    // Vérification du panier local associé à cette table spécifique
-    const cartKey = `restaurantCart_${selectedTable.id}`;
+    // 🛡️ VÉRIFICATION MULTI-ÉQUIPES : S'assurer que la table appartient bien à l'équipe active
+    const assignedTeamKey = `restaurantActiveTable_team_${activeTeamId}`;
+    const savedTableForTeam = localStorage.getItem(assignedTeamKey);
+    let isTableOwnedByCurrentTeam = false;
+
+    if (savedTableForTeam) {
+      try {
+        const parsed = JSON.parse(savedTableForTeam);
+        const assignedId =
+          parsed.id !== undefined
+            ? String(parsed.id)
+            : String(savedTableForTeam);
+        if (assignedId === String(selectedTable.id)) {
+          isTableOwnedByCurrentTeam = true;
+        }
+      } catch {
+        if (String(savedTableForTeam) === String(selectedTable.id)) {
+          isTableOwnedByCurrentTeam = true;
+        }
+      }
+    }
+
+    // Interdit à l'équipe active de libérer une table gérée par une autre équipe
+    if (!isTableOwnedByCurrentTeam && selectedTable.status === "occupee") {
+      showToast(
+        `❌ Action interdite : Cette table est gérée par un autre groupe actif. Vous ne pouvez pas la libérer.`,
+        "error",
+      );
+      return;
+    }
+
+    // Vérification du panier local associé à l'équipe
+    const cartKey = `restaurantCart_team_${activeTeamId}`;
     const storedCart = localStorage.getItem(cartKey);
     let isCartEmpty = true;
 
@@ -181,44 +263,41 @@ export function TableContainer() {
           isCartEmpty = false;
         }
       } catch (e) {
-        console.error("Erreur lors du parsing du panier local :", e);
+        console.error("Erreur parsing panier local :", e);
       }
     }
 
-    // Si le panier n'est pas vide, vérification approfondie auprès de l'API des commandes
+    // Vérification de la présence d'une commande active non soldée sur le serveur
     if (!isCartEmpty) {
       try {
         const res = await fetch("http://localhost:3001/order");
-        const orders = await res.json();
+        const orders: Order[] = await res.json();
 
-        // Règle métier : interdiction de libérer si une commande n'est ni payée ni annulée
-        const hasActiveOrderForTable = orders.some((order: any) => {
+        const hasActiveOrderForTable = orders.some((order: Order) => {
           const isOrderActive =
             order.status &&
             order.status !== "payée" &&
             order.status !== "annulee";
           const matchesTable =
-            Number(order.table_id) === Number(selectedTable.id);
-          return isOrderActive && matchesTable;
+            String(order.table_id) === String(selectedTable.id);
+          const matchesTeam = !order.team_id || order.team_id === activeTeamId;
+          return isOrderActive && matchesTable && matchesTeam;
         });
 
         if (hasActiveOrderForTable) {
           showToast(
-            `❌ Impossible de libérer la Table ${selectedTable.number} : Une commande est active.`,
+            `❌ Impossible de libérer la Table ${selectedTable.number} : Une commande est active pour votre groupe.`,
             "error",
           );
           return;
         }
       } catch (err) {
-        console.error(
-          "Erreur lors de la vérification des commandes sur le serveur :",
-          err,
-        );
+        console.error("Erreur vérification commandes :", err);
       }
     }
 
-    // Si les conditions de sécurité sont remplies, on procède à la libération
     try {
+      // Libération effective sur le serveur
       const response = await fetch(
         `http://localhost:3001/table/${selectedTable.id}`,
         {
@@ -231,10 +310,7 @@ export function TableContainer() {
         },
       );
 
-      if (!response.ok)
-        throw new Error(
-          "Erreur lors de la libération de la table sur le serveur",
-        );
+      if (!response.ok) throw new Error("Erreur libération table");
 
       const freedTable: Table = {
         ...selectedTable,
@@ -242,23 +318,16 @@ export function TableContainer() {
         assignedUsers: [],
       };
 
-      // Mise à jour de l'état local des tables
       setTables(
         tables.map((t) => (t.id === selectedTable.id ? freedTable : t)),
       );
       setSelectedTable(freedTable);
 
-      // Nettoyage complet des données temporaires liées à cette table dans le localStorage
-      localStorage.removeItem(cartKey);
-      localStorage.removeItem(`restaurantActiveOrderId_${selectedTable.id}`);
+      // Nettoyage des clés locales associées à l'équipe pour cette table
+      localStorage.removeItem(`restaurantActiveTable_team_${activeTeamId}`);
+      localStorage.removeItem("activeTable");
 
-      const activeTableSaved = localStorage.getItem("activeTable");
-      if (activeTableSaved) {
-        const activeTableObj = JSON.parse(activeTableSaved);
-        if (activeTableObj.id === selectedTable.id) {
-          localStorage.removeItem("activeTable");
-        }
-      }
+      window.dispatchEvent(new Event("local-storage-update"));
 
       showToast(
         `Table ${selectedTable.number} libérée avec succès ! 🧹`,
@@ -270,140 +339,103 @@ export function TableContainer() {
     }
   };
 
-  // ---------------------------------------------------------------------
-  // 7. RENDU CONDITIONNEL : CHARGEMENT EN COURS (Loader)
-  // ---------------------------------------------------------------------
+  // Affichage pendant le chargement des données
   if (loading) {
     return (
       <div className="table-manager-container">
-        <div className="stock-loading-wrapper">
-          <p className="stock-loading-text">Chargement des tables...</p>
-        </div>
+        <p>Chargement des tables...</p>
       </div>
     );
   }
 
-  // ---------------------------------------------------------------------
-  // 8. RENDU GRAPHIQUE PRINCIPAL (JSX)
-  // ---------------------------------------------------------------------
+  // Indique si l'équipe active a déjà une table sélectionnée différente de la table affichée
+  const hasAnotherTableSelectedForTeam =
+    selectedTable !== null &&
+    currentTeamTableId !== null &&
+    currentTeamTableId !== String(selectedTable.id);
+
+  // Rendu graphique de la gestion des tables
   return (
     <div className="table-manager-container">
-      {/* Bandeau supérieur affichant l'équipe / les serveurs actuellement connectés */}
+      {/* Bandeau d'information sur les serveurs connectés */}
       <div className="active-user-banner">
         <span>
-          👤 Client.e.s / Serveur.euse.s connecté.e.s :{" "}
-          <strong className="active-user-name">
+          👤 Serveur.euse.s connecté.e.s :{" "}
+          <strong>
             {activeUsers.length > 0
               ? activeUsers
                   .map((u) => `${u.first_name} ${u.last_name}`)
                   .join(", ")
-              : "Aucun (Pensez à en choisir sur la page utilisateur)"}
+              : "Aucun"}
           </strong>
         </span>
       </div>
 
-      {/* En-tête de la page avec titre et légende des statuts */}
       <div className="table-header">
         <h1 className="table-title">🪑 Attribution des Tables</h1>
-        <div className="table-legend">
-          <div className="legend-item">
-            <span className="legend-dot dot-free"></span> Libre
-          </div>
-          <div className="legend-item">
-            <span className="legend-dot dot-occupied"></span> Occupée
-          </div>
-        </div>
       </div>
 
-      {/* Grille visuelle de toutes les tables */}
+      {/* Grille visuelle de toutes les tables du restaurant */}
       <div className="tables-grid">
         {tables.map((table) => {
           const isSelected = selectedTable?.id === table.id;
           const isOccupied = table.status === "occupee";
 
+          // Classes modificateurs gérant la couleur de bordure selon l'état et la sélection
+          const cardStateClasses = [
+            isOccupied ? "table-card--occupied" : "",
+            isSelected ? "table-card--selected" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+
           return (
             <div
               key={table.id}
-              className={`table-card ${isSelected ? "selected" : ""}`}
+              className={`table-card ${cardStateClasses}`}
               onClick={() => handleTableClick(table)}
-              style={{
-                borderColor: isOccupied
-                  ? "#ef4444" // Rouge si occupée
-                  : isSelected
-                    ? "#39ff14" // Vert néon si sélectionnée
-                    : "#fbbf24", // Orange par défaut si libre
-              }}
             >
               <div className="table-number">Table {table.number}</div>
               <div className="table-capacity">👥 {table.capacity} Couverts</div>
               <span
-                className={`table-status ${
-                  isOccupied ? "status-occupied" : "status-free"
-                }`}
+                className={`table-status ${isOccupied ? "status-occupied" : "status-free"}`}
               >
-                {isOccupied
-                  ? `Occupée (${table.assignedUsers?.length || 0} serveurs)`
-                  : "Libre"}
+                {isOccupied ? `Occupée` : "Libre"}
               </span>
             </div>
           );
         })}
       </div>
 
-      {/* Panneau contextuel dynamique (s'affiche uniquement lorsqu'une table est sélectionnée) */}
+      {/* Panneau contextuel d'actions pour la table sélectionnée */}
       {selectedTable && (
         <div className="selected-table-panel">
           <h3>
             {selectedTable.status === "occupee" &&
-              `⚠️ Table ${selectedTable.number} est actuellement occupée`}
+              `⚠️ Table ${selectedTable.number} occupée`}
             {selectedTable.status === "libre" &&
               `✅ Table ${selectedTable.number} sélectionnée`}
           </h3>
-          <p>
-            {selectedTable.status === "occupee" &&
-              `Gérée par : ${
-                selectedTable.assignedUsers &&
-                selectedTable.assignedUsers.length > 0
-                  ? selectedTable.assignedUsers
-                      .map((u) => `${u.first_name} ${u.last_name}`)
-                      .join(", ")
-                  : "Équipe non spécifiée"
-              }`}
-            {selectedTable.status === "libre" &&
-              "Cette table est libre. Prête pour une nouvelle session."}
-          </p>
-
-          {/* Bouton d'action si la table est libre : Démarrer la session */}
           {selectedTable.status === "libre" && (
-            <button className="action-btn" onClick={handleActionClick}>
-              Démarrer la session
+            <button
+              className="action-btn"
+              onClick={handleActionClick}
+              disabled={hasAnotherTableSelectedForTeam}
+              aria-disabled={hasAnotherTableSelectedForTeam}
+            >
+              {hasAnotherTableSelectedForTeam
+                ? "Table déjà sélectionnée pour votre groupe"
+                : "Démarrer la session"}
             </button>
           )}
-
-          {/* Bouton d'action si la table est occupée : Libérer ou En attente de paiement */}
-          {selectedTable.status === "occupee" &&
-            (() => {
-              const hasActiveOrder = Boolean(
-                localStorage.getItem(
-                  `restaurantActiveOrderId_${selectedTable.id}`,
-                ),
-              );
-
-              return (
-                <button
-                  className="action-btn"
-                  onClick={handleFreeTable}
-                  style={{
-                    backgroundColor: hasActiveOrder ? "#f59e0b" : "#ef4444",
-                    color: "#ffffff",
-                  }}
-                >
-                  {hasActiveOrder
-                    ? "⏳ En attente de paiement"
-                    : "Libérer la table (Aucune commande en cours) 🧹"}
-                </button>
-              );
-            })()}
+          {selectedTable.status === "occupee" && (
+            <button
+              className="action-btn action-btn--danger"
+              onClick={handleFreeTable}
+            >
+              Libérer la table 🧹
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -1,4 +1,3 @@
-// src/pages/ServicePage.tsx
 import "./ServicePage.css";
 import { ServiceContainer } from "../components/service/ServiceContainer";
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serveur de développement non démarré</title>
+    <!-- Feuille de style externe dédiée (aucun style en ligne) -->
+    <link rel="stylesheet" href="./dev-server-offline.css" />
+  </head>
+  <body>
+    <main class="dev-offline-page" role="alert" aria-live="assertive">
+      <section class="dev-offline-card">
+        <span class="dev-offline-badge">Serveur frontend arrêté</span>
+
+        <h1 class="dev-offline-title">
+          Le serveur de développement n&apos;est pas lancé
+        </h1>
+
+        <p class="dev-offline-message">
+          Impossible d&apos;accéder à l&apos;application sur
+          <code>http://localhost:5173</code> car <code>npm run dev</code>
+          n&apos;a pas été démarré ou s&apos;est arrêté.
+        </p>
+
+        <p class="dev-offline-command">
+          Lancez <code>npm run dev</code> dans votre terminal puis rechargez la
+          page.
+        </p>
+
+        <div class="dev-offline-actions">
+          <button
+            type="button"
+            class="dev-offline-btn primary"
+            onclick="window.location.href = 'http://localhost:5173'"
+          >
+            Ouvrir localhost:5173
+          </button>
+
+          <button
+            type="button"
+            class="dev-offline-btn secondary"
+            onclick="window.location.reload()"
+          >
+            Recharger cette page
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

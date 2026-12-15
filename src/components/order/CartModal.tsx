@@ -2,39 +2,33 @@
    NOM DU COMPOSANT : CartModal
    FICHIER : CartModal.tsx
    
-   ----------------------------------------------------------------------------
-   LISTE DES FONCTIONNALITÉS :
-   ----------------------------------------------------------------------------
-   1. Affichage interactif d'une modale de gestion du panier de l'équipe active.
-   2. Gestion de la sélection par case à cocher (Articles sélectionnés pour le paiement).
-   3. Bouton global de sélection / désélection de tous les articles.
-   4. Menu déroulant d'attribution par article restreint aux membres de l'équipe active (`activeUsers`).
-   5. Contrôles unitaires de quantité (+ et -) et de suppression par article.
-   6. Gestion de l'envoi de la commande en cuisine (verrouillage si déjà envoyée).
-   7. Gestion du paiement de l'addition (total ou partiel selon la sélection).
+   Rôle : Modale interactive de gestion du panier et de paiement de l'équipe active.
+   - Gère la sélection des articles pour le paiement (total ou partiel).
+   - Permet l'attribution des plats aux utilisateurs connectés.
+   - Gère le verrouillage de l'envoi en cuisine et l'activation du paiement.
+   - Zéro style en ligne : respect exclusif de la feuille de style externe.
 ============================================================================ */
 
 import type { CartItem } from "./DishSelector";
 import type { User } from "../user/UserContainer";
 import "../../pages/OrderPage.css";
 
-// Interface définissant les propriétés (Props) attendues par la modale du panier
 interface CartModalProps {
-  isOpen: boolean; // Détermine si la modale est affichée ou masquée
-  cartItems: CartItem[]; // Liste des articles présents dans le panier de l'équipe
-  selectedForPayment: string[]; // Tableau des identifiants (cartItemId) cochés pour le paiement
-  totalSelectedPrice: number; // Somme totale des articles sélectionnés
-  activeUsers: User[]; // Liste des membres de l'équipe actuellement active
-  onClose: () => void; // Fonction de fermeture de la modale
-  onAddToCart: (id: string, cuisson?: string) => void; // Fonction d'incrémentation (ajout d'un exemplaire)
-  onDecrementCart: (cartItemId: string) => void; // Fonction de décrémentation de la quantité
-  onRemoveFromCart: (cartItemId: string) => void; // Fonction de suppression complète d'un article
-  onToggleSelect: (cartItemId: string) => void; // Fonction pour cocher/décocher un article pour le paiement
-  onSelectAll: () => void; // Fonction pour tout sélectionner ou tout désélectionner
-  onValidateCheckout: () => void; // Fonction déclenchant l'envoi de la commande en cuisine
-  onClientPayment: () => void; // Fonction déclenchant le paiement de l'addition
-  orderStatus: string; // Statut actuel de la commande ("aucune", "en_cours", "prete", etc.)
-  onAssignUser: (cartItemId: string, cuisson: string, userId: string) => void; // Attribue un article à un utilisateur
+  isOpen: boolean;
+  cartItems: CartItem[];
+  selectedForPayment: string[];
+  totalSelectedPrice: number;
+  activeUsers: User[];
+  onClose: () => void;
+  onAddToCart: (id: string, cuisson?: string) => void;
+  onDecrementCart: (cartItemId: string) => void;
+  onRemoveFromCart: (cartItemId: string) => void;
+  onToggleSelect: (cartItemId: string) => void;
+  onSelectAll: () => void;
+  onValidateCheckout: () => void;
+  onClientPayment: () => void;
+  orderStatus: string;
+  onAssignUser: (cartItemId: string, cuisson: string, userId: string) => void;
 }
 
 export function CartModal({
@@ -54,29 +48,20 @@ export function CartModal({
   orderStatus,
   onAssignUser,
 }: CartModalProps) {
-  // ---------------------------------------------------------------------
-  // 1. CONDITION DE FERMETURE
-  // ---------------------------------------------------------------------
-  // Si la modale n'est pas ouverte, on ne rend rien dans le DOM
   if (!isOpen) return null;
 
-  // ---------------------------------------------------------------------
-  // 2. RÈGLES MÉTIER / ÉTATS DES BOUTONS
-  // ---------------------------------------------------------------------
   // Vérifie si la commande a déjà été envoyée en cuisine
   const isOrderAlreadySent = orderStatus !== "aucune" && orderStatus !== "none";
 
-  // Le paiement est autorisé uniquement si la commande est servie ou en cours de paiement partiel
+  // Le paiement est autorisé si la commande est prête, servie, ou déjà en cours de paiement partiel
   const isPaymentAllowed =
-    orderStatus === "servie" || orderStatus === "paiement_partiel";
+    orderStatus === "prete" ||
+    orderStatus === "servie" ||
+    orderStatus === "paiement_partiel";
 
-  // ---------------------------------------------------------------------
-  // 3. RENDU GRAPHIQUE PRINCIPAL (JSX)
-  // ---------------------------------------------------------------------
   return (
     <div className="cart-modal-overlay">
       <div className="cart-modal-content">
-        {/* En-tête de la modale (Fonctionnalité 1) */}
         <div className="cart-modal-header">
           <h2>🛒 Panier de l'Équipe Active</h2>
           <button className="close-modal-btn" onClick={onClose}>
@@ -84,7 +69,6 @@ export function CartModal({
           </button>
         </div>
 
-        {/* Corps de la modale */}
         <div className="cart-modal-body">
           {cartItems.length === 0 ? (
             <p className="empty-cart-message">
@@ -92,7 +76,6 @@ export function CartModal({
             </p>
           ) : (
             <>
-              {/* Barre de sélection globale (Fonctionnalité 3) */}
               <div className="cart-select-all-row">
                 <button className="select-all-btn" onClick={onSelectAll}>
                   Tout sélectionner / désélectionner
@@ -103,22 +86,24 @@ export function CartModal({
                 </span>
               </div>
 
-              {/* Liste détaillée des articles du panier */}
               <ul className="cart-items-list">
                 {cartItems.map((item) => {
                   const isSelected = selectedForPayment.includes(
                     item.cartItemId,
                   );
+                  // Grise et bloque la poubelle uniquement quand le statut passe en "en_preparation"
+                  const isTrashDisabled =
+                    orderStatus === "en_preparation" ||
+                    orderStatus === "prete" ||
+                    orderStatus === "servie";
                   return (
                     <li key={item.cartItemId} className="cart-item-row">
-                      {/* Case à cocher pour le paiement (Fonctionnalité 2) */}
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => onToggleSelect(item.cartItemId)}
                       />
 
-                      {/* Informations textuelles du produit */}
                       <div className="cart-item-details">
                         <span className="cart-item-name">{item.name}</span>
                         {item.selectedCuisson &&
@@ -132,7 +117,6 @@ export function CartModal({
                         </span>
                       </div>
 
-                      {/* Sélecteur d'attribution restreint aux membres de l'équipe active (Fonctionnalité 4) */}
                       {activeUsers.length > 0 && (
                         <select
                           value={item.assignedUserId || ""}
@@ -154,7 +138,6 @@ export function CartModal({
                         </select>
                       )}
 
-                      {/* Contrôles de quantité (+ / -) et suppression (Fonctionnalité 5) */}
                       <div className="cart-quantity-controls">
                         <button
                           onClick={() => onDecrementCart(item.cartItemId)}
@@ -171,9 +154,21 @@ export function CartModal({
                         >
                           +
                         </button>
+                        {/* Poubelle grisée et désactivée lorsque la commande est en préparation */}
                         <button
-                          onClick={() => onRemoveFromCart(item.cartItemId)}
-                          className="remove-btn"
+                          type="button"
+                          disabled={isTrashDisabled}
+                          aria-disabled={isTrashDisabled}
+                          title={
+                            isTrashDisabled
+                              ? "Suppression impossible : commande en préparation"
+                              : "Supprimer l'article"
+                          }
+                          onClick={() => {
+                            if (isTrashDisabled) return;
+                            onRemoveFromCart(item.cartItemId);
+                          }}
+                          className={`remove-btn ${isTrashDisabled ? "disabled" : ""}`}
                         >
                           🗑️
                         </button>
@@ -186,7 +181,6 @@ export function CartModal({
           )}
         </div>
 
-        {/* Pied de page (Footer) de la modale : Totaux et actions globales */}
         <div className="cart-modal-footer">
           <div className="cart-total-section">
             <span>Total sélectionné :</span>
@@ -196,7 +190,6 @@ export function CartModal({
           </div>
 
           <div className="cart-actions-group">
-            {/* Bouton d'envoi de la commande en cuisine avec verrouillage (Fonctionnalité 6) */}
             <button
               onClick={onValidateCheckout}
               disabled={isOrderAlreadySent}
@@ -207,7 +200,6 @@ export function CartModal({
                 : "🚀 Envoyer la commande en cuisine"}
             </button>
 
-            {/* Bouton de paiement de l'addition total ou partiel (Fonctionnalité 7) */}
             <button
               onClick={onClientPayment}
               disabled={!isPaymentAllowed}

@@ -14,6 +14,7 @@ import ServicePage from "./pages/ServicePage";
 import StockPage from "./pages/StockPage";
 import ArchivePage from "./pages/ArchivePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import ServerOfflinePage from "./pages/ServerOfflinePage";
 import { ToastProvider } from "./context/ToastContext"; // 1. Import du fournisseur de Toast
 import "./App.css"; // Importation de la feuille de style globale de l'application
 
@@ -86,6 +87,9 @@ function App() {
 
           {/* Route de consultation des archives */}
           <Route path="/components/archive" element={<ArchivePage />} />
+
+          {/* Route dédiée affichée lorsque le serveur backend est injoignable */}
+          <Route path="/server-offline" element={<ServerOfflinePage />} />
 
           {/* Route 404 : Gère les URL non répertoriées (page introuvable) */}
           <Route path="*" element={<NotFoundPage />} />
